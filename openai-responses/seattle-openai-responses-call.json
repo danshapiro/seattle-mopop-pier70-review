@@ -1,0 +1,25 @@
+{
+  "response_id": "resp_046ce11751a8be000069e9a0ecb0708195928a882131532c07",
+  "status": "completed",
+  "model": "gpt-5.4-2026-03-05",
+  "prompt_path": "D:\\Users\\Dan\\GoogleDrivePersonal\\code\\foundry-tools\\out\\city-views\\seattle-mopop-pier70\\seattle-prompt.txt",
+  "output_types": [
+    "reasoning",
+    "image_generation_call",
+    "message"
+  ],
+  "usage": {
+    "input_tokens": 5897,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 601,
+    "output_tokens_details": {
+      "reasoning_tokens": 452
+    },
+    "total_tokens": 6498
+  },
+  "revised_prompt": "Square isometric city-building simulation game view of Seattle, as if from a polished urban-planning video game. Show a broad elevated view of central Seattle with streets, blocks, trees, and the Elliott Bay waterfront. Place the Museum of Pop Culture (MoPOP) clearly in the top-right corner, recognizable by its flowing metallic architecture near Seattle Center, with the Space Needle only subtly nearby in the background. Place Pier 70 clearly in the lower-left corner along the waterfront, with piers, warehouses, and harbor detail. Bright daytime lighting, crisp clean rendering, highly detailed, vibrant realistic colors, readable city layout, game-like aesthetic.",
+  "image_path": "D:\\Users\\Dan\\GoogleDrivePersonal\\code\\foundry-tools\\out\\city-views\\seattle-mopop-pier70\\openai-responses\\seattle-openai-responses.png",
+  "response_json": "D:\\Users\\Dan\\GoogleDrivePersonal\\code\\foundry-tools\\out\\city-views\\seattle-mopop-pier70\\openai-responses\\seattle-openai-responses.json"
+}

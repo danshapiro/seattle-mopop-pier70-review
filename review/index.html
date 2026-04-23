@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seattle MoPOP / Pier 70 Comparison</title>
+  <style>
+    :root {
+      --panel: rgba(255, 250, 240, 0.92);
+      --ink: #16212b;
+      --muted: #5c6773;
+      --line: rgba(22, 33, 43, 0.12);
+      --accent: #0d5c7d;
+      --shadow: 0 18px 50px rgba(13, 24, 34, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(13, 92, 125, 0.10), transparent 34%),
+        radial-gradient(circle at top right, rgba(213, 127, 42, 0.12), transparent 28%),
+        linear-gradient(180deg, #f8f5ee 0%, #efe9dd 100%);
+    }
+    .page { width: min(1500px, calc(100vw - 40px)); margin: 24px auto 40px; }
+    .hero, .card, .section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+    }
+    .hero { padding: 28px 30px; }
+    .eyebrow {
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+    h1, h2 { margin: 0; line-height: 1.05; font-weight: 700; }
+    h1 { font-size: clamp(34px, 5vw, 60px); max-width: 12ch; }
+    h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 16px; }
+    .hero-grid, .cards {
+      display: grid;
+      gap: 24px;
+      margin-top: 18px;
+    }
+    .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+    .prompt-box, .note-box, .section-inner {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .prompt-box p { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.35; }
+    .note-box p, .section-copy, .meta dd, .meta dt, .revised, .reference-meta, .footer-note, .subhead, .pill {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+    .note-box p { margin: 0 0 12px; line-height: 1.45; color: var(--muted); }
+    .note-box p:last-child { margin-bottom: 0; }
+    .card { overflow: hidden; }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px 14px;
+    }
+    .card-head h3 { margin: 0 0 4px; font-size: 26px; }
+    .subhead { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.35; }
+    .pill {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, rgba(13, 92, 125, 0.12), rgba(13, 92, 125, 0.22));
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+    }
+    .image-wrap, .reference-frame {
+      position: relative;
+      margin: 0 20px 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #dde7ed;
+      border: 1px solid rgba(22, 33, 43, 0.10);
+    }
+    .reference-frame { margin-top: 18px; margin-left: 0; margin-right: 0; }
+    .image-wrap a, .reference-frame a { display: block; text-decoration: none; color: inherit; }
+    .image-wrap img, .reference-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 160ms ease;
+    }
+    .image-wrap:hover img, .reference-frame:hover img { transform: scale(1.018); }
+    .hover-size {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(10, 17, 24, 0.82);
+      color: #f7f8fb;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 140ms ease, transform 140ms ease;
+      pointer-events: none;
+    }
+    .image-wrap:hover .hover-size, .reference-frame:hover .hover-size {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px 12px;
+      padding: 0 20px 18px;
+      margin: 0;
+      font-size: 14px;
+    }
+    .meta dt { margin: 0; color: var(--muted); font-weight: 700; }
+    .meta dd { margin: 0; color: var(--ink); line-height: 1.4; overflow-wrap: anywhere; }
+    .revised {
+      margin: 0 20px 20px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(13, 92, 125, 0.07);
+      border: 1px solid rgba(13, 92, 125, 0.14);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .revised strong { color: var(--accent); }
+    .section { margin-top: 26px; }
+    .section-inner { margin: 20px; }
+    .reference-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    a.inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(13, 92, 125, 0.35);
+    }
+    a.inline-link:hover { border-bottom-color: var(--accent); }
+    @media (max-width: 980px) {
+      .hero-grid, .cards { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Seattle Comparison</p>
+      <h1>MoPOP / Pier 70 Sim-City Prompt Shootout</h1>
+      <div class="hero-grid">
+        <div class="prompt-box">
+          <p>A sim city square view of Seattle with the mopop in the top right corner and pier 70 in the lower left.</p>
+        </div>
+        <div class="note-box">
+          <p>All three variants below came from the same literal prompt. The OpenAI Responses variant also shows the stronger result from the host-model prompt rewrite path.</p>
+          <p>Hover any image to reveal its intrinsic pixel size. Click any preview to open the original file directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Gemini Direct</h3>
+            <p class="subhead">Small square render</p>
+          </div>
+          <div class="pill">Gemini 2K</div>
+        </div>
+        <div class="image-wrap">
+          <a href="../gemini/seattle-gemini.jpg">
+            <img src="../gemini/seattle-gemini.jpg" alt="Gemini direct 2K Seattle render">
+            <div class="hover-size">Actual size: 2048 x 2048</div>
+          </a>
+        </div>
+        <dl class="meta">
+          <dt>Provider</dt><dd>Gemini</dd>
+          <dt>Model</dt><dd><code>gemini-3.1-flash-image-preview</code></dd>
+          <dt>Cost</dt><dd>$0.100813</dd>
+          <dt>Resolution</dt><dd>2048 x 2048</dd>
+          <dt>Preset</dt><dd><code>2K</code></dd>
+          <dt>Aspect ratio</dt><dd><code>1:1</code></dd>
+          <dt>Prompt tokens</dt><dd>26</dd>
+          <dt>Image tokens</dt><dd>1680</dd>
+          <dt>Generation time</dt><dd>Not recorded</dd>
+          <dt>Call file</dt><dd><a class="inline-link" href="../gemini/seattle-gemini-call.json">JSON metadata</a></dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Gemini Direct</h3>
+            <p class="subhead">Full-resolution square render</p>
+          </div>
+          <div class="pill">Gemini 4K</div>
+        </div>
+        <div class="image-wrap">
+          <a href="../gemini/seattle-gemini-4k.jpg">
+            <img src="../gemini/seattle-gemini-4k.jpg" alt="Gemini direct 4K Seattle render">
+            <div class="hover-size">Actual size: 4096 x 4096</div>
+          </a>
+        </div>
+        <dl class="meta">
+          <dt>Provider</dt><dd>Gemini</dd>
+          <dt>Model</dt><dd><code>gemini-3.1-flash-image-preview</code></dd>
+          <dt>Cost</dt><dd>$0.151213</dd>
+          <dt>Resolution</dt><dd>4096 x 4096</dd>
+          <dt>Preset</dt><dd><code>4K</code></dd>
+          <dt>Aspect ratio</dt><dd><code>1:1</code></dd>
+          <dt>Prompt tokens</dt><dd>26</dd>
+          <dt>Image tokens</dt><dd>2520</dd>
+          <dt>Generation time</dt><dd>Not recorded</dd>
+          <dt>Call file</dt><dd><a class="inline-link" href="../gemini/seattle-gemini-4k-call.json">JSON metadata</a></dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>OpenAI Direct</h3>
+            <p class="subhead">Direct <code>gpt-image-2</code> image API</p>
+          </div>
+          <div class="pill">OpenAI Direct</div>
+        </div>
+        <div class="image-wrap">
+          <a href="../openai-direct/seattle-openai-direct.png">
+            <img src="../openai-direct/seattle-openai-direct.png" alt="OpenAI direct Seattle render">
+            <div class="hover-size">Actual size: 2048 x 2048</div>
+          </a>
+        </div>
+        <dl class="meta">
+          <dt>Provider</dt><dd>OpenAI</dd>
+          <dt>Model</dt><dd><code>gpt-image-2</code></dd>
+          <dt>Cost</dt><dd>$0.428315</dd>
+          <dt>Resolution</dt><dd>2048 x 2048</dd>
+          <dt>Quality</dt><dd><code>high</code></dd>
+          <dt>Format</dt><dd><code>png</code></dd>
+          <dt>Input text tokens</dt><dd>31</dd>
+          <dt>Output image tokens</dt><dd>14272</dd>
+          <dt>Generation time</dt><dd>Not recorded</dd>
+          <dt>Call file</dt><dd><a class="inline-link" href="../openai-direct/seattle-openai-direct-call.json">JSON metadata</a></dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>OpenAI Responses</h3>
+            <p class="subhead">Host model reasoning plus image tool call</p>
+          </div>
+          <div class="pill">Responses Path</div>
+        </div>
+        <div class="image-wrap">
+          <a href="../openai-responses/seattle-openai-responses.png">
+            <img src="../openai-responses/seattle-openai-responses.png" alt="OpenAI Responses Seattle render">
+            <div class="hover-size">Actual size: 2048 x 2048</div>
+          </a>
+        </div>
+        <dl class="meta">
+          <dt>Provider</dt><dd>OpenAI</dd>
+          <dt>Host model</dt><dd><code>gpt-5.4-2026-03-05</code></dd>
+          <dt>Image tool model</dt><dd><code>gpt-image-2</code></dd>
+          <dt>Cost</dt><dd>$0.023758 host-model spend only; image-tool cost not exposed in the saved payload</dd>
+          <dt>Expected total</dt><dd>≈ $0.452073, assuming the image-tool portion matches the direct <code>gpt-image-2</code> 2048 x 2048 / <code>high</code> run at $0.428315</dd>
+          <dt>Resolution</dt><dd>2048 x 2048</dd>
+          <dt>Reasoning effort</dt><dd><code>xhigh</code></dd>
+          <dt>Input tokens</dt><dd>5897</dd>
+          <dt>Output tokens</dt><dd>601</dd>
+          <dt>Reasoning tokens</dt><dd>452</dd>
+          <dt>Generation time</dt><dd>Not recorded</dd>
+          <dt>Call file</dt><dd><a class="inline-link" href="../openai-responses/seattle-openai-responses-call.json">JSON metadata</a></dd>
+        </dl>
+        <p class="revised"><strong>Revised prompt used by the Responses path:</strong> Square isometric city-building simulation game view of Seattle, as if from a polished urban-planning video game. Show a broad elevated view of central Seattle with streets, blocks, trees, and the Elliott Bay waterfront. Place the Museum of Pop Culture (MoPOP) clearly in the top-right corner, recognizable by its flowing metallic architecture near Seattle Center, with the Space Needle only subtly nearby in the background. Place Pier 70 clearly in the lower-left corner along the waterfront, with piers, warehouses, and harbor detail.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <p class="eyebrow">Reference</p>
+        <h2>Google Earth Overhead</h2>
+        <p class="section-copy">Local reference image from <code>D:\mopop.jpg</code>, included here for geographic grounding rather than style matching.</p>
+        <div class="reference-frame">
+          <a href="./mopop-reference.jpg">
+            <img src="./mopop-reference.jpg" alt="Google Earth overhead reference for MoPOP and Pier 70">
+            <div class="hover-size">Actual size: 1482 x 1555</div>
+          </a>
+        </div>
+        <div class="reference-meta">
+          <span><strong>Source path:</strong> <code>D:\mopop.jpg</code></span>
+          <span><strong>Hosted copy:</strong> <code>review/mopop-reference.jpg</code></span>
+          <span><strong>Resolution:</strong> 1482 x 1555</span>
+          <span><strong>Format:</strong> JPEG</span>
+          <span><strong>Size:</strong> 633,288 bytes</span>
+        </div>
+        <p class="footer-note">OpenAI GPT-5.4 host-model pricing used for the Responses-path host-cost calculation: $2.50 / 1M input tokens and $15 / 1M output tokens, from the official OpenAI model page. The estimated total adds the direct <code>gpt-image-2</code> 2048 x 2048 / <code>high</code> image cost as a proxy for the missing tool-billing portion, so it is an estimate rather than a recorded bill.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
